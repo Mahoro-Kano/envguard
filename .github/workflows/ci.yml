@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: macos-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Run unit tests (unittest)
+        run: python -m unittest discover -s tests -v
+      - name: Run unit tests (pytest)
+        run: python -m pytest -q
+
+  fixtures:
+    name: Self-check with example fixtures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install .
+      - name: envguard --version / --help
+        run: |
+          envguard --version
+          envguard --help
+      - name: check reports problems in the sample .env
+        run: |
+          cd examples
+          if envguard check --env .env.sample --example .env.example; then
+            echo "expected envguard check to fail on the sample fixture"
+            exit 1
+          fi
+          envguard check --env .env.sample --example .env.example --json || true
+      - name: check passes for a valid .env
+        run: |
+          printf 'APP_ENV=development\nDEBUG=false\nPORT=8000\nDATABASE_URL=postgres://u:p@localhost/app\nDB_POOL_SIZE=5\nSTRIPE_SECRET_KEY=x\n' > /tmp/.env.ok
+          envguard check --env /tmp/.env.ok --example examples/.env.example
+      - name: diff (masked)
+        run: envguard diff examples/.env.staging.sample examples/.env.production.sample
+      - name: sync --dry-run
+        run: envguard sync --env examples/.env.production.sample --output /tmp/.env.example --dry-run
+      - name: scan detects fixture secrets and exits 1
+        run: |
+          if envguard scan examples; then
+            echo "expected envguard scan to find secrets in fixtures"
+            exit 1
+          fi
+      - name: scan finds no secrets in the source tree
+        run: envguard scan src
+      - name: Build package
+        run: |
+          python -m pip install build
+          python -m build
