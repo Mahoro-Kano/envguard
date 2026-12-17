@@ -2,7 +2,7 @@
 
 **让 `.env` 文件保持同步，让密钥远离 git。**
 
-[![CI](https://github.com/OWNER/envguard/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/envguard/actions/workflows/ci.yml)
+[![CI](https://github.com/Mahoro-Kano/envguard/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahoro-Kano/envguard/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://pre-commit.com/)
@@ -32,15 +32,15 @@
 ```bash
 pip install envguard          # 发布到 PyPI 后可用
 # 或直接从 GitHub 安装
-pip install git+https://github.com/OWNER/envguard.git
+pip install git+https://github.com/Mahoro-Kano/envguard.git
 # 或使用 pipx / uv 隔离安装
-pipx install git+https://github.com/OWNER/envguard.git
+pipx install git+https://github.com/Mahoro-Kano/envguard.git
 ```
 
 也可以不安装直接运行：
 
 ```bash
-git clone https://github.com/OWNER/envguard.git
+git clone https://github.com/Mahoro-Kano/envguard.git
 cd envguard
 PYTHONPATH=src python -m envguard --help
 ```
@@ -198,7 +198,7 @@ $ echo $?
 
 ```yaml
 repos:
-  - repo: https://github.com/OWNER/envguard
+  - repo: https://github.com/Mahoro-Kano/envguard
     rev: v0.1.0
     hooks:
       - id: envguard-scan        # 阻止包含密钥的提交
@@ -217,7 +217,7 @@ repos:
 - uses: actions/setup-python@v5
   with:
     python-version: "3.12"
-- run: pip install git+https://github.com/OWNER/envguard.git
+- run: pip install git+https://github.com/Mahoro-Kano/envguard.git
 - run: envguard scan .
 - run: cp .env.example .env && envguard check   # 示例：校验文档化的配置 schema
 ```

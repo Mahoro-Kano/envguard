@@ -5,7 +5,7 @@ Thanks for your interest in contributing! Bug reports, feature requests, docs an
 ## Development setup
 
 ```bash
-git clone https://github.com/OWNER/envguard.git
+git clone https://github.com/Mahoro-Kano/envguard.git
 cd envguard
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate

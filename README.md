@@ -2,7 +2,7 @@
 
 **Keep your `.env` files in sync and your secrets out of git.**
 
-[![CI](https://github.com/OWNER/envguard/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/envguard/actions/workflows/ci.yml)
+[![CI](https://github.com/Mahoro-Kano/envguard/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahoro-Kano/envguard/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://pre-commit.com/)
@@ -32,15 +32,15 @@ drift apart, and someone pastes a real API key into a config file or a commit.
 ```bash
 pip install envguard          # once published on PyPI
 # or straight from GitHub
-pip install git+https://github.com/OWNER/envguard.git
+pip install git+https://github.com/Mahoro-Kano/envguard.git
 # or with pipx / uv for an isolated CLI
-pipx install git+https://github.com/OWNER/envguard.git
+pipx install git+https://github.com/Mahoro-Kano/envguard.git
 ```
 
 Or run it without installing:
 
 ```bash
-git clone https://github.com/OWNER/envguard.git
+git clone https://github.com/Mahoro-Kano/envguard.git
 cd envguard
 PYTHONPATH=src python -m envguard --help
 ```
@@ -201,7 +201,7 @@ Add to your `.pre-commit-config.yaml`:
 
 ```yaml
 repos:
-  - repo: https://github.com/OWNER/envguard
+  - repo: https://github.com/Mahoro-Kano/envguard
     rev: v0.1.0
     hooks:
       - id: envguard-scan        # block commits that contain secrets
@@ -220,7 +220,7 @@ Then `pre-commit install`.
 - uses: actions/setup-python@v5
   with:
     python-version: "3.12"
-- run: pip install git+https://github.com/OWNER/envguard.git
+- run: pip install git+https://github.com/Mahoro-Kano/envguard.git
 - run: envguard scan .
 - run: cp .env.example .env && envguard check   # example: validate the documented schema
 ```

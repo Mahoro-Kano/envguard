@@ -20,5 +20,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   honouring `.gitignore` and `# envguard:ignore` suppressions.
 - pre-commit hooks `envguard-check` and `envguard-scan`.
 
-[Unreleased]: https://github.com/OWNER/envguard/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/envguard/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Mahoro-Kano/envguard/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Mahoro-Kano/envguard/releases/tag/v0.1.0
